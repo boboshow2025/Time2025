@@ -3,196 +3,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>英文 12 時態全制霸 - 12 Tenses Master</title>
+    <title>英文全能大師 - Tenses & Verbs</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap');
         body { font-family: 'Nunito', 'Noto Sans TC', sans-serif; }
-        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        /* Grid layout for 3 columns on large screens */
+        /* Grid layout */
         .tense-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 1rem; }
         @media (min-width: 768px) { .tense-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 1024px) { .tense-grid { grid-template-columns: repeat(3, 1fr); } }
     </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex flex-col items-center p-4">
+<body class="bg-slate-100 min-h-screen flex flex-col items-center p-4">
 
-    <header class="w-full max-w-6xl bg-indigo-700 text-white p-6 rounded-2xl shadow-lg mb-6 text-center">
-        <h1 class="text-3xl font-bold mb-2">🚀 英文 12 時態全制霸</h1>
-        <p class="opacity-90">完整收錄：簡單式、進行式、完成式、完成進行式</p>
+    <header class="w-full max-w-6xl bg-indigo-700 text-white p-5 rounded-2xl shadow-lg mb-6 text-center">
+        <h1 class="text-2xl md:text-3xl font-bold mb-1">🚀 英文全能大師</h1>
+        <p class="opacity-80 text-sm md:text-base">文法邏輯 × 動詞字典 × 實戰測驗</p>
     </header>
 
-    <div class="flex flex-wrap justify-center gap-4 mb-6 sticky top-2 z-10">
-        <button onclick="showSection('learn')" id="btn-learn" class="px-6 py-2 bg-indigo-600 text-white rounded-full font-bold shadow-md transition hover:bg-indigo-800 ring-2 ring-indigo-300">📚 觀念學習卡</button>
-        <button onclick="showSection('quiz')" id="btn-quiz" class="px-6 py-2 bg-white text-indigo-600 rounded-full font-bold shadow-md transition hover:bg-gray-50 ring-2 ring-indigo-100">⚔️ 實戰測驗</button>
+    <div class="flex flex-wrap justify-center gap-3 mb-6 sticky top-2 z-20 bg-slate-100/90 backdrop-blur-sm p-2 rounded-xl">
+        <button onclick="showSection('learn')" id="btn-learn" class="px-5 py-2 bg-indigo-600 text-white rounded-full font-bold shadow transition hover:bg-indigo-800 ring-2 ring-indigo-300">📚 觀念卡</button>
+        <button onclick="showSection('dict')" id="btn-dict" class="px-5 py-2 bg-white text-indigo-600 rounded-full font-bold shadow transition hover:bg-slate-50 ring-2 ring-indigo-100">🔍 動詞字典</button>
+        <button onclick="showSection('quiz')" id="btn-quiz" class="px-5 py-2 bg-white text-indigo-600 rounded-full font-bold shadow transition hover:bg-slate-50 ring-2 ring-indigo-100">⚔️ 測驗</button>
     </div>
 
-    <main class="w-full max-w-6xl mb-10">
+    <main class="w-full max-w-6xl mb-10 min-h-[50vh]">
         
         <div id="learn-section" class="fade-in">
-            <h2 class="text-2xl font-bold text-orange-600 mb-4 border-b-2 border-orange-200 pb-2">⏪ 過去時態 (The Past)</h2>
-            <div id="past-container" class="tense-grid mb-8"></div>
+            <h2 class="text-xl font-bold text-gray-700 mb-4 pl-2 border-l-4 border-orange-500">12 時態總覽</h2>
+            <div id="past-container" class="tense-grid mb-6"></div>
+            <div id="present-container" class="tense-grid mb-6"></div>
+            <div id="future-container" class="tense-grid mb-6"></div>
+        </div>
 
-            <h2 class="text-2xl font-bold text-blue-600 mb-4 border-b-2 border-blue-200 pb-2">▶️ 現在時態 (The Present)</h2>
-            <div id="present-container" class="tense-grid mb-8"></div>
+        <div id="dict-section" class="hidden fade-in w-full max-w-3xl mx-auto">
+            <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-pink-500">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2 text-center">📖 動詞三態查詢機</h2>
+                <p class="text-gray-500 text-center text-sm mb-6">輸入關鍵字，快速查找不規則動詞變化</p>
+                
+                <div class="relative mb-6">
+                    <input type="text" id="search-input" onkeyup="filterVerbs()" placeholder="輸入動詞 (例如: eat, go, write...)" 
+                        class="w-full p-4 pl-12 rounded-xl border-2 border-gray-200 focus:border-pink-500 focus:outline-none text-lg bg-gray-50 transition">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl">🔎</span>
+                </div>
 
-            <h2 class="text-2xl font-bold text-green-600 mb-4 border-b-2 border-green-200 pb-2">⏩ 未來時態 (The Future)</h2>
-            <div id="future-container" class="tense-grid mb-8"></div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-pink-50 text-pink-800 border-b-2 border-pink-200">
+                                <th class="p-3 rounded-tl-lg">中文</th>
+                                <th class="p-3">原形 (V1)</th>
+                                <th class="p-3">過去式 (V2)</th>
+                                <th class="p-3 rounded-tr-lg">過去分詞 (V3)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verb-list-body" class="text-gray-700">
+                            </tbody>
+                    </table>
+                </div>
+                <p id="no-result-msg" class="hidden text-center text-gray-400 mt-8 py-4">😅 找不到這個動詞，試試別的？</p>
+            </div>
         </div>
 
         <div id="quiz-section" class="hidden bg-white p-8 rounded-2xl shadow-md w-full max-w-3xl mx-auto fade-in text-center border-t-8 border-indigo-500">
             <div class="flex justify-between items-center mb-4">
-                <span class="text-sm font-bold text-gray-400">Random Quiz Generator</span>
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Challenge Mode</span>
                 <span id="score-board" class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-bold">Score: 0</span>
             </div>
             
             <h2 class="text-2xl font-bold text-gray-800 mb-2">🎯 時態狙擊手</h2>
-            <p class="text-gray-500 mb-6 text-sm">請根據句意與時間關鍵字，選出正確的動詞變化。</p>
-            
             <div id="quiz-container" class="mb-6">
-                <div class="bg-gray-50 p-6 rounded-xl border-2 border-dashed border-gray-300 mb-6">
-                    <p class="text-xl text-gray-800 leading-relaxed font-medium" id="question-text">題目載入中...</p>
+                <div class="bg-slate-50 p-6 rounded-xl border-2 border-dashed border-gray-300 mb-6">
+                    <p class="text-xl text-gray-800 font-medium" id="question-text">題目載入中...</p>
                     <p class="text-sm text-indigo-500 mt-2 font-mono" id="question-hint"></p>
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-container">
-                    </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-container"></div>
             </div>
-
             <div id="feedback" class="mt-4 font-bold text-lg min-h-[2rem]"></div>
-            <button onclick="nextQuestion()" class="mt-6 px-10 py-3 bg-indigo-600 text-white rounded-lg shadow-lg hover:bg-indigo-700 hidden font-bold text-lg transform hover:scale-105 transition" id="next-btn">下一題 ➡️</button>
+            <button onclick="nextQuestion()" class="mt-6 px-10 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 hidden font-bold" id="next-btn">下一題 ➡️</button>
         </div>
 
     </main>
 
-    <footer class="text-center text-gray-400 text-sm py-6 border-t">
-        <p>Created by English Code Master | Use logic to master grammar.</p>
+    <footer class="text-center text-gray-400 text-xs py-6 border-t w-full">
+        <p>Created by English Code Master</p>
     </footer>
 
     <script>
-        // --- 1. 資料庫 (Data Model - 12 Tenses) ---
-        // 為了方便教學，我們將其分為三組，每組四個變體
+        // --- 1. 動詞資料庫 (Verb Database) ---
+        const verbDB = [
+            { zh: "是", v1: "be (am/is/are)", v2: "was/were", v3: "been" },
+            { zh: "變成", v1: "become", v2: "became", v3: "become" },
+            { zh: "開始", v1: "begin", v2: "began", v3: "begun" },
+            { zh: "咬", v1: "bite", v2: "bit", v3: "bitten" },
+            { zh: "吹", v1: "blow", v2: "blew", v3: "blown" },
+            { zh: "打破", v1: "break", v2: "broke", v3: "broken" },
+            { zh: "帶來", v1: "bring", v2: "brought", v3: "brought" },
+            { zh: "建造", v1: "build", v2: "built", v3: "built" },
+            { zh: "買", v1: "buy", v2: "bought", v3: "bought" },
+            { zh: "接住", v1: "catch", v2: "caught", v3: "caught" },
+            { zh: "選擇", v1: "choose", v2: "chose", v3: "chosen" },
+            { zh: "來", v1: "come", v2: "came", v3: "come" },
+            { zh: "花費", v1: "cost", v2: "cost", v3: "cost" },
+            { zh: "切", v1: "cut", v2: "cut", v3: "cut" },
+            { zh: "做", v1: "do", v2: "did", v3: "done" },
+            { zh: "畫", v1: "draw", v2: "drew", v3: "drawn" },
+            { zh: "喝", v1: "drink", v2: "drank", v3: "drunk" },
+            { zh: "駕駛", v1: "drive", v2: "drove", v3: "driven" },
+            { zh: "吃", v1: "eat", v2: "ate", v3: "eaten" },
+            { zh: "掉落", v1: "fall", v2: "fell", v3: "fallen" },
+            { zh: "感覺", v1: "feel", v2: "felt", v3: "felt" },
+            { zh: "戰鬥", v1: "fight", v2: "fought", v3: "fought" },
+            { zh: "發現", v1: "find", v2: "found", v3: "found" },
+            { zh: "飛", v1: "fly", v2: "flew", v3: "flown" },
+            { zh: "忘記", v1: "forget", v2: "forgot", v3: "forgotten" },
+            { zh: "得到", v1: "get", v2: "got", v3: "got/gotten" },
+            { zh: "給", v1: "give", v2: "gave", v3: "given" },
+            { zh: "去", v1: "go", v2: "went", v3: "gone" },
+            { zh: "生長", v1: "grow", v2: "grew", v3: "grown" },
+            { zh: "有", v1: "have", v2: "had", v3: "had" },
+            { zh: "聽見", v1: "hear", v2: "heard", v3: "heard" },
+            { zh: "躲藏", v1: "hide", v2: "hid", v3: "hidden" },
+            { zh: "擊打", v1: "hit", v2: "hit", v3: "hit" },
+            { zh: "保持", v1: "keep", v2: "kept", v3: "kept" },
+            { zh: "知道", v1: "know", v2: "knew", v3: "known" },
+            { zh: "離開", v1: "leave", v2: "left", v3: "left" },
+            { zh: "讓", v1: "let", v2: "let", v3: "let" },
+            { zh: "製造", v1: "make", v2: "made", v3: "made" },
+            { zh: "遇見", v1: "meet", v2: "met", v3: "met" },
+            { zh: "付錢", v1: "pay", v2: "paid", v3: "paid" },
+            { zh: "放", v1: "put", v2: "put", v3: "put" },
+            { zh: "閱讀", v1: "read", v2: "read", v3: "read" },
+            { zh: "騎/乘", v1: "ride", v2: "rode", v3: "ridden" },
+            { zh: "跑", v1: "run", v2: "ran", v3: "run" },
+            { zh: "說", v1: "say", v2: "said", v3: "said" },
+            { zh: "看見", v1: "see", v2: "saw", v3: "seen" },
+            { zh: "賣", v1: "sell", v2: "sold", v3: "sold" },
+            { zh: "寄送", v1: "send", v2: "sent", v3: "sent" },
+            { zh: "唱", v1: "sing", v2: "sang", v3: "sung" },
+            { zh: "坐", v1: "sit", v2: "sat", v3: "sat" },
+            { zh: "睡覺", v1: "sleep", v2: "slept", v3: "slept" },
+            { zh: "說話", v1: "speak", v2: "spoke", v3: "spoken" },
+            { zh: "花費(時間)", v1: "spend", v2: "spent", v3: "spent" },
+            { zh: "站立", v1: "stand", v2: "stood", v3: "stood" },
+            { zh: "游泳", v1: "swim", v2: "swam", v3: "swum" },
+            { zh: "拿/取", v1: "take", v2: "took", v3: "taken" },
+            { zh: "教導", v1: "teach", v2: "taught", v3: "taught" },
+            { zh: "告訴", v1: "tell", v2: "told", v3: "told" },
+            { zh: "想", v1: "think", v2: "thought", v3: "thought" },
+            { zh: "理解", v1: "understand", v2: "understood", v3: "understood" },
+            { zh: "穿戴", v1: "wear", v2: "wore", v3: "worn" },
+            { zh: "寫", v1: "write", v2: "wrote", v3: "written" }
+        ];
+
+        // --- 2. 時態資料庫 (Tenses Data) ---
         const tensesData = {
             past: [
-                { name: "過去簡單式", en: "Past Simple", rule: "過去發生的單一事件", code: "log.history('event')", ex: "I <b>worked</b> yesterday.", formula: "V-ed" },
-                { name: "過去進行式", en: "Past Continuous", rule: "過去某時刻正在進行", code: "at(past_time) { running }", ex: "I <b>was working</b> at 8pm.", formula: "was/were + V-ing" },
-                { name: "過去完成式", en: "Past Perfect", rule: "發生在過去某事之前", code: "commit_A < commit_B", ex: "I <b>had worked</b> before I left.", formula: "had + V-pp" },
-                { name: "過去完成進行式", en: "Past Perf. Cont.", rule: "過去持續了一段時間並結束", code: "while(time < crash) { run++ }", ex: "I <b>had been working</b> for 2 hours when it crashed.", formula: "had been + V-ing" }
+                { name: "過去簡單式", en: "Past Simple", rule: "過去單一事件", code: "log.event(yesterday)", ex: "I <b>worked</b> yesterday.", formula: "V-ed" },
+                { name: "過去進行式", en: "Past Continuous", rule: "過去某刻正在進行", code: "at(time) { running }", ex: "I <b>was working</b> at 8pm.", formula: "was/were + V-ing" },
+                { name: "過去完成式", en: "Past Perfect", rule: "過去某事之前已發生", code: "commit_A < commit_B", ex: "I <b>had worked</b> before I left.", formula: "had + V-pp" },
+                { name: "過去完成進行式", en: "Past Perf. Cont.", rule: "過去持續一段時間", code: "while(time < crash)++", ex: "I <b>had been working</b>...", formula: "had been + V-ing" }
             ],
             present: [
-                { name: "現在簡單式", en: "Present Simple", rule: "事實、習慣、真理", code: "const reality = true", ex: "I <b>work</b> every day.", formula: "V / V-s" },
-                { name: "現在進行式", en: "Present Continuous", rule: "此時此刻正在發生", code: "status: 'Processing...'", ex: "I <b>am working</b> right now.", formula: "am/is/are + V-ing" },
-                { name: "現在完成式", en: "Present Perfect", rule: "已完成或持續到現在的經驗", code: "task.isDone = true", ex: "I <b>have worked</b> here for years.", formula: "have/has + V-pp" },
-                { name: "現在完成進行式", en: "Present Perf. Cont.", rule: "從過去開始一直持續到現在", code: "uptime: 5h (still running)", ex: "I <b>have been working</b> since 9 AM.", formula: "have/has been + V-ing" }
+                { name: "現在簡單式", en: "Present Simple", rule: "事實、習慣", code: "const habit = true", ex: "I <b>work</b> every day.", formula: "V / V-s" },
+                { name: "現在進行式", en: "Present Continuous", rule: "此時此刻正在發生", code: "status: 'Loading...'", ex: "I <b>am working</b> now.", formula: "am/is/are + V-ing" },
+                { name: "現在完成式", en: "Present Perfect", rule: "經驗、結果", code: "task.done = true", ex: "I <b>have worked</b> already.", formula: "have/has + V-pp" },
+                { name: "現在完成進行式", en: "Present Perf. Cont.", rule: "從過去持續到現在", code: "uptime: 5h", ex: "I <b>have been working</b>...", formula: "have/has been + V-ing" }
             ],
             future: [
-                { name: "未來簡單式", en: "Future Simple", rule: "將要發生、預測", code: "schedule.add(task)", ex: "I <b>will work</b> tomorrow.", formula: "will + V" },
-                { name: "未來進行式", en: "Future Continuous", rule: "未來某時刻將正在進行", code: "predict(status) == running", ex: "I <b>will be working</b> at 9 AM.", formula: "will be + V-ing" },
-                { name: "未來完成式", en: "Future Perfect", rule: "未來某時刻將會完成", code: "deadline.check(done)", ex: "I <b>will have worked</b> enough by 5 PM.", formula: "will have + V-pp" },
-                { name: "未來完成進行式", en: "Future Perf. Cont.", rule: "到未來某時刻將持續多久", code: "duration_prediction += time", ex: "By 2025, I <b>will have been working</b> for 10 years.", formula: "will have been + V-ing" }
+                { name: "未來簡單式", en: "Future Simple", rule: "將要發生", code: "schedule.add(task)", ex: "I <b>will work</b> tomorrow.", formula: "will + V" },
+                { name: "未來進行式", en: "Future Continuous", rule: "未來某刻正在進行", code: "predict(status)", ex: "I <b>will be working</b>...", formula: "will be + V-ing" },
+                { name: "未來完成式", en: "Future Perfect", rule: "未來某刻將會完成", code: "deadline.check()", ex: "I <b>will have worked</b>...", formula: "will have + V-pp" },
+                { name: "未來完成進行式", en: "Future Perf. Cont.", rule: "未來持續多久", code: "calc_duration()", ex: "I <b>will have been working</b>...", formula: "will have been + V-ing" }
             ]
         };
 
         const questions = [
-            // Present Simple
-            { q: "Water _____ at 100 degrees Celsius. (水在100度沸騰 - 自然法則)", ans: "boils", opts: ["is boiling", "boils", "boiled", "has boiled"], hint: "現在簡單式：自然現象" },
-            // Present Continuous
-            { q: "Shh! The baby _____ right now. (噓！寶寶現在正在睡覺)", ans: "is sleeping", opts: ["sleeps", "is sleeping", "slept", "has slept"], hint: "現在進行式：Right now" },
-            // Present Perfect
-            { q: "I _____ my homework. Can I watch TV now? (我已經做完作業了)", ans: "have finished", opts: ["finished", "have finished", "am finishing", "finish"], hint: "現在完成式：強調「已完成」的狀態" },
-            // Present Perfect Continuous
-            { q: "It _____ for three hours. The ground is very wet. (雨已經下了三小時了，還在下)", ans: "has been raining", opts: ["is raining", "rained", "has been raining", "had rained"], hint: "現在完成進行式：持續了一段時間" },
-            
-            // Past Simple
-            { q: "We _____ a movie last night. (我們昨晚看了一部電影)", ans: "watched", opts: ["watch", "have watched", "watched", "were watching"], hint: "過去簡單式：明確的過去時間 (Last night)" },
-            // Past Continuous
-            { q: "I _____ dinner when you called me. (你打來時，我正在煮晚餐)", ans: "was cooking", opts: ["cooked", "am cooking", "was cooking", "had cooked"], hint: "過去進行式：過去某時間點正在做的動作" },
-            // Past Perfect
-            { q: "When I arrived at the station, the train _____ already _____. (當我到車站時，火車已經開走了)", ans: "had / left", opts: ["has / left", "had / left", "was / leaving", "left / left"], hint: "過去完成式：發生在「過去動作」之前的動作" },
-            // Past Perfect Continuous
-            { q: "She was tired because she _____ all day. (她很累，因為她整天都在工作)", ans: "had been working", opts: ["has been working", "was working", "had been working", "worked"], hint: "過去完成進行式：過去持續一段時間導致的結果" },
-            
-            // Future Simple
-            { q: "I think it _____ tomorrow. (我想明天會下雨)", ans: "will rain", opts: ["rains", "is raining", "will rain", "has rained"], hint: "未來簡單式：預測" },
-            // Future Continuous
-            { q: "At this time next week, I _____ on the beach. (下週這個時候，我將正躺在海灘上)", ans: "will be lying", opts: ["will lie", "am lying", "will be lying", "have lain"], hint: "未來進行式：未來特定時間點的狀態" },
-            // Future Perfect
-            { q: "By next year, I _____ from university. (到明年，我將已經大學畢業)", ans: "will have graduated", opts: ["will graduate", "graduate", "will have graduated", "am graduating"], hint: "未來完成式：By + 未來時間" },
-            // Future Perfect Continuous
-            { q: "By 6 PM, we _____ English for 4 hours. (到了傍晚六點，我們將已經讀了4小時的英文)", ans: "will have been studying", opts: ["will study", "will be studying", "will have been studying", "study"], hint: "未來完成進行式：By + 未來時間 + 持續長度" }
+            { q: "Water _____ at 100 degrees Celsius.", ans: "boils", opts: ["boils", "is boiling", "boiled"], hint: "自然法則 (現在簡單)" },
+            { q: "Look! The bus _____.", ans: "is coming", opts: ["comes", "is coming", "came"], hint: "Look! = 現在正在發生 (現在進行)" },
+            { q: "I _____ my homework already.", ans: "have finished", opts: ["finish", "finished", "have finished"], hint: "already = 已經 (現在完成)" },
+            { q: "I _____ to the zoo yesterday.", ans: "went", opts: ["go", "went", "have gone"], hint: "yesterday (過去簡單)" },
+            { q: "When I arrived, he _____ dinner.", ans: "was having", opts: ["had", "was having", "has had"], hint: "當...時，正在做 (過去進行)" },
+            { q: "She said she _____ the movie before.", ans: "had seen", opts: ["saw", "has seen", "had seen"], hint: "Before + 過去式 = 過去的過去 (過去完成)" },
+            { q: "I _____ you tomorrow.", ans: "will call", opts: ["call", "will call", "called"], hint: "tomorrow (未來簡單)" }
         ];
 
         let score = 0;
 
-        // --- 2. 視圖邏輯 (View Logic) ---
-        
-        function initLearn() {
+        // --- 3. View Logic ---
+
+        function init() {
             renderGroup('past-container', tensesData.past, 'bg-orange-50', 'border-orange-500', 'text-orange-800');
             renderGroup('present-container', tensesData.present, 'bg-blue-50', 'border-blue-500', 'text-blue-800');
             renderGroup('future-container', tensesData.future, 'bg-green-50', 'border-green-500', 'text-green-800');
+            
+            // Render all verbs initially
+            renderVerbs(verbDB);
         }
 
-        function renderGroup(containerId, data, bgClass, borderClass, textClass) {
+        function renderGroup(containerId, data, bg, border, txt) {
             const container = document.getElementById(containerId);
             data.forEach(t => {
-                const card = document.createElement('div');
-                card.className = `${bgClass} border-l-4 ${borderClass} p-4 rounded-lg shadow-sm hover:shadow-md transition`;
-                card.innerHTML = `
-                    <h3 class="font-bold text-lg ${textClass} flex justify-between">
-                        ${t.name}
-                        <span class="text-xs bg-white bg-opacity-50 px-2 py-1 rounded border border-current opacity-70">${t.en}</span>
-                    </h3>
-                    <p class="text-xs font-mono text-gray-500 mt-1 mb-2 bg-white inline-block px-1 rounded">Code: ${t.code}</p>
-                    <p class="text-sm text-gray-700 font-medium mb-1">🔑 ${t.rule}</p>
-                    <p class="text-sm text-gray-600 mb-2">📝 公式: <span class="font-bold font-mono">${t.formula}</span></p>
-                    <div class="text-sm bg-white p-2 rounded border border-gray-100 italic text-gray-800">"${t.ex}"</div>
-                `;
-                container.appendChild(card);
+                container.innerHTML += `
+                    <div class="${bg} border-l-4 ${border} p-4 rounded-lg shadow-sm">
+                        <h3 class="font-bold ${txt}">${t.name} <span class="text-xs text-gray-500 block font-normal">${t.en}</span></h3>
+                        <p class="text-sm mt-1 mb-1">🔑 ${t.rule}</p>
+                        <p class="text-xs bg-white inline-block px-1 rounded font-mono text-gray-500 mb-1">code: ${t.code}</p>
+                        <div class="text-sm italic text-gray-700 mt-1">"${t.ex}"</div>
+                    </div>`;
             });
         }
 
-        function showSection(section) {
-            const learnSec = document.getElementById('learn-section');
-            const quizSec = document.getElementById('quiz-section');
-            const btnLearn = document.getElementById('btn-learn');
-            const btnQuiz = document.getElementById('btn-quiz');
-
-            if(section === 'learn') {
-                learnSec.classList.remove('hidden');
-                quizSec.classList.add('hidden');
-                setActiveBtn(btnLearn, btnQuiz, 'indigo');
+        // --- Dictionary Logic ---
+        function renderVerbs(list) {
+            const tbody = document.getElementById('verb-list-body');
+            tbody.innerHTML = '';
+            if(list.length === 0) {
+                document.getElementById('no-result-msg').classList.remove('hidden');
             } else {
-                learnSec.classList.add('hidden');
-                quizSec.classList.remove('hidden');
-                setActiveBtn(btnQuiz, btnLearn, 'indigo');
-                loadQuestion();
+                document.getElementById('no-result-msg').classList.add('hidden');
+                list.forEach(v => {
+                    const row = document.createElement('tr');
+                    row.className = "border-b hover:bg-pink-50 transition";
+                    row.innerHTML = `
+                        <td class="p-3 font-bold text-gray-800">${v.zh}</td>
+                        <td class="p-3 font-mono text-indigo-600">${v.v1}</td>
+                        <td class="p-3 font-mono text-indigo-600">${v.v2}</td>
+                        <td class="p-3 font-mono text-indigo-600">${v.v3}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
             }
         }
 
-        function setActiveBtn(active, inactive, color) {
-            active.classList.replace('bg-white', `bg-${color}-600`);
-            active.classList.replace(`text-${color}-600`, 'text-white');
-            inactive.classList.replace(`bg-${color}-600`, 'bg-white');
-            inactive.classList.replace('text-white', `text-${color}-600`);
+        function filterVerbs() {
+            const input = document.getElementById('search-input').value.toLowerCase();
+            const filtered = verbDB.filter(v => 
+                v.v1.includes(input) || v.v2.includes(input) || v.v3.includes(input) || v.zh.includes(input)
+            );
+            renderVerbs(filtered);
         }
 
-        // --- 3. 測驗邏輯 (Quiz Logic) ---
-        
+        // --- Navigation Logic ---
+        function showSection(section) {
+            ['learn', 'dict', 'quiz'].forEach(s => {
+                document.getElementById(`${s}-section`).classList.add('hidden');
+                const btn = document.getElementById(`btn-${s}`);
+                btn.classList.replace('bg-indigo-600', 'bg-white');
+                btn.classList.replace('text-white', 'text-indigo-600');
+            });
+
+            document.getElementById(`${section}-section`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${section}`);
+            activeBtn.classList.replace('bg-white', 'bg-indigo-600');
+            activeBtn.classList.replace('text-indigo-600', 'text-white');
+
+            if(section === 'quiz') loadQuestion();
+        }
+
+        // --- Quiz Logic ---
         function loadQuestion() {
             const q = questions[Math.floor(Math.random() * questions.length)];
             document.getElementById('question-text').innerText = q.q;
-            document.getElementById('question-hint').innerText = `💡 Hint: ${q.hint}`;
+            document.getElementById('question-hint').innerText = `Hint: ${q.hint}`;
             const optsContainer = document.getElementById('options-container');
             optsContainer.innerHTML = '';
             document.getElementById('feedback').innerText = '';
             document.getElementById('next-btn').classList.add('hidden');
 
-            let shuffledOpts = [...q.opts].sort(() => Math.random() - 0.5);
-
-            shuffledOpts.forEach(opt => {
+            let shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+            shuffled.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "w-full py-4 px-4 bg-white border-2 border-gray-200 rounded-lg text-left hover:bg-indigo-50 hover:border-indigo-300 transition text-lg font-medium shadow-sm active:scale-95";
+                btn.className = "w-full py-3 px-4 bg-white border-2 border-gray-200 rounded-lg text-left hover:bg-indigo-50 transition font-medium";
                 btn.innerText = opt;
                 btn.onclick = () => checkAnswer(btn, opt, q.ans);
                 optsContainer.appendChild(btn);
@@ -201,34 +285,26 @@
 
         function checkAnswer(btn, selected, correct) {
             const feedback = document.getElementById('feedback');
-            const allBtns = document.getElementById('options-container').children;
-            
-            for(let b of allBtns) b.disabled = true;
+            const btns = document.getElementById('options-container').children;
+            for(let b of btns) b.disabled = true;
 
             if (selected === correct) {
-                btn.className = "w-full py-4 px-4 bg-green-100 border-2 border-green-500 rounded-lg text-left text-lg font-bold text-green-800 shadow-md";
-                feedback.innerHTML = "<span class='text-green-600'>🎉 Compile Success! 答對了！</span>";
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                feedback.innerHTML = "<span class='text-green-600'>🎉 Correct!</span>";
                 score += 10;
             } else {
-                btn.className = "w-full py-4 px-4 bg-red-100 border-2 border-red-500 rounded-lg text-left text-lg font-medium text-red-800 opacity-70";
-                feedback.innerHTML = `<span class='text-red-600'>🐛 Syntax Error! 正確答案是: <span class="underline text-black">${correct}</span></span>`;
-                
-                for(let b of allBtns) {
-                    if(b.innerText === correct) {
-                        b.className = "w-full py-4 px-4 bg-green-100 border-2 border-green-500 rounded-lg text-left text-lg font-bold text-green-800 shadow-md transform scale-105";
-                    }
-                }
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                feedback.innerHTML = `<span class='text-red-600'>🐛 Oops! Ans: ${correct}</span>`;
+                for(let b of btns) if(b.innerText === correct) b.classList.add('bg-green-100', 'border-green-500');
             }
             document.getElementById('score-board').innerText = `Score: ${score}`;
             document.getElementById('next-btn').classList.remove('hidden');
         }
 
-        function nextQuestion() {
-            loadQuestion();
-        }
+        function nextQuestion() { loadQuestion(); }
 
-        // Init
-        initLearn();
+        // Start
+        init();
 
     </script>
 </body>
